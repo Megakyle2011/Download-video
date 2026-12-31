@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -18,7 +19,15 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk \
             python3-pip autoconf libtool pkg-config zlib1g-dev \
             libncurses5-dev libncursesw5-dev libtinfo5 cmake \
-            libffi-dev libssl-dev
+            libffi-dev libssl-dev automake
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Python build tools
         run: |
