@@ -10,12 +10,15 @@ requirements = python3,kivy,yt-dlp
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
-android.api = 35
+android.api = 36
 android.minapi = 24
+android.ndk = 29
+android.ndk_api = 24
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.sdk_path = /usr/local/lib/android/sdk
 android.skip_update = True
+p4a.branch = develop
 
 [buildozer]
 log_level = 2
